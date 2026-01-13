@@ -45,17 +45,12 @@ int RecBuffer::getRecord(union Attribute *rec, int slotNum) {
     return ret;
   }
   HeadInfo head;
-  unsigned char buffer[BLOCK_SIZE];
 
   // get the header using this.getHeader() function
   getHeader(&head);
 
   int attrCount = head.numAttrs;
   int slotCount = head.numSlots;
-
-  // read the block at this.blockNum into a buffer
-  
-  Disk::readBlock(buffer,this->blockNum);
 
   /* record at slotNum will be at offset HEADER_SIZE + slotMapSize + (recordSize * slotNum)
      - each record will have size attrCount * ATTR_SIZE
