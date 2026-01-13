@@ -1,14 +1,16 @@
+// the declarations for these functions can be found in "BlockBuffer.h"
 #include "BlockBuffer.h"
 #include "../Disk_Class/Disk.h"
 #include <cstring>
-
 //#include <cstdlib>
-// the declarations for these functions can be found in "BlockBuffer.h"
 
 BlockBuffer::BlockBuffer(int blockNum) {
   // initialising this.blockNum with the argument
   this->blockNum=blockNum; //member variable used by getHeader(),getRecord()
 }
+
+// calls the parent class constructor
+RecBuffer::RecBuffer(int blockNum) : BlockBuffer(blockNum) {}
 
 // load the block header into the argument pointer
 int BlockBuffer::getHeader(struct HeadInfo *head) {
@@ -29,8 +31,6 @@ int BlockBuffer::getHeader(struct HeadInfo *head) {
 
   return SUCCESS;
 }
-// calls the parent class constructor
-RecBuffer::RecBuffer(int blockNum) : BlockBuffer(blockNum) {}
 
 // load the record at slotNum into the argument pointer
 int RecBuffer::getRecord(union Attribute *rec, int slotNum) {
