@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
             HeadInfo attrHeader;
             attrBuffer.getHeader(&attrHeader);
 
-            for (int j = 0; j < attrHeader.numEntries; j++) {
+            for (int j = 0; j < attrCatHeader.numEntries; j++) {
 
                 Attribute attrRecord[ATTRCAT_NO_ATTRS];
                 attrBuffer.getRecord(attrRecord, j);
