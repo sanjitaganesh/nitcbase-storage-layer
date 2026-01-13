@@ -48,7 +48,7 @@ int main(int argc, char *argv[]) {
                 attrBuffer.getRecord(attrRecord, j);
 
                 if (std::strcmp(
-                        attrRecord[ATTRCAT_REL_NAME_INDEX].sVal,
+                        attrCatRecord[ATTRCAT_REL_NAME_INDEX].sVal,
                         relCatRecord[RELCAT_REL_NAME_INDEX].sVal) == 0) {
 
                     const char *type =
