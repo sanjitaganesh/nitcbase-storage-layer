@@ -62,7 +62,7 @@ int RecBuffer::getRecord(union Attribute *rec, int slotNum) {
 
  // Calculate record offset
     unsigned char *slotPointer =
-        buffer + HEADER_SIZE + slotMapSize + (slotNum * recordSize);
+        bufferPtr + HEADER_SIZE + slotMapSize + (slotNum * recordSize);
     
   // load the record into the rec data structure
   memcpy(rec, slotPointer, recordSize);
