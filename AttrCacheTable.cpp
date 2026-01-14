@@ -26,6 +26,7 @@ int AttrCacheTable::getAttrCatEntry(int relId, int attrOffset, AttrCatEntry* att
       // copy entry->attrCatEntry to *attrCatBuf and return SUCCESS;
       *attrCatBuf=entry->attrCatEntry;
     }
+    return SUCCESS;
   }
 
   // there is no attribute at this offset
@@ -41,4 +42,8 @@ void AttrCacheTable::recordToAttrCatEntry(union Attribute record[ATTRCAT_NO_ATTR
   strcpy(attrCatEntry->relName, record[ATTRCAT_REL_NAME_INDEX].sVal);
 
   // copy the rest of the fields in the record to the attrCacheEntry struct
+  strcpy(attrCatEntry->attrName,record[ATTRCAT_ATTR_NAME_INDEX].sVal);
+  attrCatEntry->offset =record[ATTRCAT_OFFSET_INDEX].nVal,
+  attrCatEntry->attrType =record[ATTRCAT_ATTR_TYPE_INDEX].nVal;
+
 }
